@@ -125,6 +125,7 @@ grep "^FAILED|" need.txt          # 发送失败
 node staffnow2.mjs 2               # 客服在线情况
 node today_appt.mjs 2026-11-29     # 今天建立的预约 + 谁约的
 node cancel_today.mjs 2026-11-29   # 今天取消的预约
+node day_appt.mjs 2026-11-30       # 今天要来的预约（按预约时间，含分店和状态）
 node today_lp.mjs 2026-11-29 > lp.txt && node leadstat.mjs lp.txt   # 今天的 Lead 和现况
 node openwin.mjs                   # 24 小时窗口还开着、还没回复我们的顾客
 node silent.mjs                    # 窗口还开着、只填了表格或只选了语言的顾客
