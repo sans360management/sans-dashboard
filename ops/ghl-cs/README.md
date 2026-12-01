@@ -72,6 +72,11 @@ Node 要走代理：`NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bund
 - 取消的预约：`cancel_today.mjs YYYY-MM-DD`。昨天的预约今天才标成取消，多半是**没来（no-show）**；改期不算流失。
 - 今天的 Lead：`today_lp.mjs YYYY-MM-DD`；每位 Lead 的现况：`leadstat.mjs lp.txt`。
 
+### 每日预约报告（WhatsApp 可复制版）
+- 三部分：今天的预约（按分店）、取消（附原因、有没有改期）、**想约「今天」但没有空档**（只算想约当天的，其他日期满了改约的不列）。
+- 每位都附名字、电话、分店、原因；用 WhatsApp 格式（`*粗体*`、不用表格），放在代码框方便复制。老板可能要英文版。
+- 脚本：`day_appt.mjs`（当天预约）；取消原因要看对话；「约不到」要扫当天对话里的「满了 / fully booked / 今天有没有位」。
+
 ---
 
 ## 5. 发信息的规则
