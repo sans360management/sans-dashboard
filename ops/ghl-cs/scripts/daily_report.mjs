@@ -33,7 +33,7 @@ for(const a of ap.filter(x=>x.status==="cancelled")){if(seen.has(a.cid))continue
  for(const m of (await msgsOf(a.cid))){if(Date.now()-Date.parse(m.dateAdded)>4*86400e3)continue;const w=who(m);if(w==="自动"||w==="群发")continue;console.log(`   ${dt(m.dateAdded)} ${w}：${(m.body||"[附件]").replace(/\s+/g," ").slice(0,160)}`);}}
 console.log("\n=== WANTED TODAY BUT NO SLOT (candidates; judge from context) ===");
 let convs=[],after;
-for(let p=0;p<30;p++){const j=await g(`/conversations/search?locationId=${L}&sortBy=last_message_date&sort=desc&limit=100${after?`&startAfterDate=${after}`:""}`);const l=j.conversations||[];let stop=false;for(const c of l){if(c.lastMessageDate<day0){stop=true;break;}convs.push(c);}if(stop||l.length<100)break;const x=l[l.length-1];after=(x.sort&&x.sort[0])||x.lastMessageDate;}
+for(let p=0;p<100;p++){const j=await g(`/conversations/search?locationId=${L}&sortBy=last_message_date&sort=desc&limit=100${after?`&startAfterDate=${after}`:""}`);const l=j.conversations||[];let stop=false;for(const c of l){if(c.lastMessageDate<day0){stop=true;break;}convs.push(c);}if(stop||l.length<100)break;const x=l[l.length-1];after=(x.sort&&x.sort[0])||x.lastMessageDate;}
 const ask=/today|tdy|tonight|later|今天|今日|今晚|等下|待会|hari ini|walk.?in|petang ni|malam ni/i;
 const full=/full|fully booked|no slot|not available|没有空|没空|没位|满了|已满|没有位|penuh|tiada slot|unavailable/i;
 for(const c of convs){await sleep(90);

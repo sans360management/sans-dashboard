@@ -6,7 +6,7 @@ async function g(p, v="2021-04-15") { for (let i=0;i<6;i++){ try { const r = awa
 const users = {}; ((await g(`/users/?locationId=${L}`,"2021-07-28")).users||[]).forEach(u=>users[u.id]=u.name||u.email);
 const since = Date.now() - HOURS*3600e3;
 let convs = [], after;
-for (let page=0; page<40; page++) {
+for (let page=0; page<100; page++) {
   const j = await g(`/conversations/search?locationId=${L}&sortBy=last_message_date&sort=desc&limit=100${after?`&startAfterDate=${after}`:""}`);
   const list = j.conversations||[]; let stop=false;
   for (const c of list) { if (c.lastMessageDate < since) { stop=true; break; } convs.push(c); }
