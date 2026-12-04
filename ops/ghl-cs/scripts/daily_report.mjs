@@ -20,6 +20,8 @@ const ok=ap.filter(a=>a.status!=="cancelled"&&a.status!=="invalid");
 const per={};ok.forEach(a=>per[a.branch]=(per[a.branch]||0)+1);
 console.log(`DATE ${day}  CONFIRMED_PAX ${ok.length}  CANCELLED_APPTS ${ap.length-ok.length}`);
 Object.entries(per).sort((a,b)=>b[1]-a[1]).forEach(([b,n])=>console.log(`BRANCH | ${b} | ${n} pax`));
+{const cx=[],sn=new Set();for(const a of ap.filter(x=>x.status==="cancelled")){if(sn.has(a.cid))continue;sn.add(a.cid);if(ap.some(x=>x.cid===a.cid&&x.status!=="cancelled"))continue;cx.push(a);}
+ console.log(`CANCELLED_CUSTOMERS ${cx.length}  (one per customer, same-day time changes excluded)`);cx.forEach(a=>console.log(`CXL | ${a.branch} | ${a.name} | ${tm(a.t)}`));}
 if(mode==="morning")process.exit(0);
 console.log("\n=== APPOINTMENTS ===");ap.forEach(a=>console.log(`${tm(a.t)} | ${a.name} | ${a.branch} | ${a.status}`));
 async function msgsOf(cid,lim=30){const cs=(await g(`/conversations/search?locationId=${L}&contactId=${cid}&limit=3`)).conversations||[];let ms=[];for(const c of cs){await sleep(80);ms.push(...((((await g(`/conversations/${c.id}/messages?limit=${lim}`)).messages||{}).messages)||[]));}return ms.filter(m=>!/ACTIVITY|CALL/.test(m.messageType||"")).sort((a,b)=>Date.parse(a.dateAdded)-Date.parse(b.dateAdded));}
